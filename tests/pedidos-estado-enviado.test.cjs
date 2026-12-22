@@ -33,7 +33,7 @@ async function test(){
  dom.window.close();
  // Public tracking: «Enviado» is a step before «Entregado».
  const page=new JSDOM('<section id="tracking"></section>',{url:'https://kultiapp.vercel.app/seguimiento.html#'+'d'.repeat(64),runScripts:'outside-only'});
- page.window.mockClient={rpc:async()=>({data:{business:'Kultiverso Pop',whatsapp:'',order_no:31,title:'Cuadro Luna',quantity:1,status:'shipped',created_at:'2026-10-20T12:00:00Z',updated_at:'2026-10-23T12:00:00Z',total:20000,paid:20000,balance:0,photos_folder:null},error:null}),storage:{from:()=>({list:async()=>({data:[],error:null})})}};
+ page.window.mockClient={rpc:async()=>({data:{business:'Kultiverso Pop',whatsapp:'',order_no:31,title:'Cuadro Luna',quantity:1,status:'shipped',created_at:'2026-10-20T12:00:00Z',updated_at:'2026-10-23T12:00:00Z',total:20000,paid:20000,balance:0,photos_folder:null},error:null}),functions:{invoke:async()=>({data:null,error:new Error('sin función')})}};
  page.window.eval(fs.readFileSync(path.join(__dirname,'..','seguimiento.js'),'utf8').replace(/^import[^\n]+\n/,'').replace(/^const client\s*=\s*createClient\([\s\S]*?\}\s*\}\s*\);?\n/m,'const client=window.mockClient;\n'));
  await flush();
  const t=page.window.document;

@@ -17,6 +17,7 @@ Auth para las cuentas, Postgres con RLS para los datos y Storage para las fotos.
 | `sw.js` | Service worker: abre sin conexión con la última versión. Supabase nunca se guarda en caché. |
 | `manifest.webmanifest`, `assets/` | App instalable: nombre, íconos y accesos directos. `assets/brand/` guarda las piezas para WhatsApp y `assets/brand/kit/` el kit de marca del equipo (se importa al Kit de marca). |
 | `catalogo.*`, `seguimiento.*`, `subir.*` | Páginas públicas (módulos ES), sin cuenta: catálogo, seguimiento de pedido y subida de fotos. |
+| `supabase/functions/fotos-seguimiento` | Función de servidor: entrega las fotos de un pedido a quien tiene su enlace de seguimiento. |
 | `tests/` | Pruebas jsdom con backend simulado (`boot.cjs`, `run.cjs`, `*.test.cjs`). |
 | `docs/` | Manual, arquitectura, base de datos, historial, lista de consolidación, notas por versión y migraciones. |
 

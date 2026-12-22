@@ -95,6 +95,7 @@ revoke all on function public.public_catalog(text) from public;
 grant execute on function public.public_catalog(text) to anon, authenticated;
 
 -- Anonymous read of photos: catalog product photos, and finished-work photos of orders with an active tracking link.
+-- Reemplazada por SCHEMA_V56_1.sql: no volver a ejecutar esta definición.
 create function private.is_public_photo(p_name text) returns boolean
 language sql security definer stable set search_path = '' as $$
  select exists(select 1 from public.products p join public.workspace_settings s on s.workspace_id = p.workspace_id

@@ -63,7 +63,7 @@ async function test(){
  // Public tracking page: steps, money, photos and WhatsApp; never shows costs.
  const track=publicPage('seguimiento.js','https://kultiapp.vercel.app/seguimiento.html#'+'c'.repeat(64),'<section id="tracking"></section>',{
   rpc:async(name,args)=>{assert.equal(name,'order_tracking');assert.equal(args.p_token,'c'.repeat(64));return{data:{business:'Kultiverso Pop',contact:'@kultiversopop',whatsapp:'56948406731',order_no:21,title:'Cuadro <Luna>',quantity:1,status:'assembly',due_date:'2026-11-05',created_at:'2026-10-20T12:00:00Z',updated_at:'2026-10-23T12:00:00Z',total:20000,paid:10000,balance:10000,photos_folder:'w/orders/o1'},error:null}},
-  storage:{from:()=>({list:async()=>({data:[{name:'a.jpg'}],error:null}),createSignedUrls:async p=>({data:p.map(x=>({signedUrl:'https://s/'+x})),error:null})})}});
+  functions:{invoke:async(name,{body})=>{assert.equal(name,'fotos-seguimiento');assert.equal(body.token,'c'.repeat(64));return{data:{photos:['https://s/w/orders/o1/a.jpg']},error:null}}}});
  await flush();
  const t=track.window.document;
  assert.equal(t.querySelector('h1').textContent,'Cuadro <Luna>');

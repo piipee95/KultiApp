@@ -1,0 +1,3 @@
+# El cliente abre el seguimiento sin cuenta: la función valida ella misma el token del enlace.
+[functions.fotos-seguimiento]
+verify_jwt = false

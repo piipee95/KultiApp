@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corre tests/db/business-v1-schema.sql en un PostgreSQL local y desechable (nunca toca Supabase).
+# Corre business-v1-schema.sql y fotos-publicas.sql en un PostgreSQL local y desechable (nunca toca Supabase).
 # Requiere PostgreSQL 16 instalado. Como root usa el usuario `postgres`; si no, el usuario actual.
 set -euo pipefail
 BIN=${PG_BIN:-/usr/lib/postgresql/16/bin}
@@ -15,3 +15,5 @@ sleep 2
 "$BIN/psql" -h "$DIR" -p "$PORT" -U postgres -qc "create database bv1" 2>/dev/null || "$BIN/psql" -h "$DIR" -p "$PORT" -U "$(id -un)" -d postgres -qc "create database bv1"
 USER_ARG=postgres; [ -z "$RUN" ] && USER_ARG=$(id -un)
 "$BIN/psql" -h "$DIR" -p "$PORT" -U "$USER_ARG" -d bv1 -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/business-v1-schema.sql" 2>&1 | grep -E "ERROR|FALL|DEBÍA|TODO OK" 
+"$BIN/psql" -h "$DIR" -p "$PORT" -U "$USER_ARG" -d postgres -qc "create database fotos"
+"$BIN/psql" -h "$DIR" -p "$PORT" -U "$USER_ARG" -d fotos -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/fotos-publicas.sql" 2>&1 | grep -E "ERROR|FALL|TODO OK"
