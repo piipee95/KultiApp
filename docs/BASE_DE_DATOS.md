@@ -54,6 +54,8 @@ las funciones antiguas. Ver `docs/versiones/V5_2_3.md`.
 ## Storage
 
 - `product-photos` (privado): fotos de productos, del perfil y de los trabajos, bajo `<workspace_id>/…`.
+  Sin cuenta solo se leen las del catálogo público (`SCHEMA_V56_1.sql`). Las de un pedido las entrega la función
+  `supabase/functions/fotos-seguimiento`, que exige el token del enlace y devuelve enlaces de una hora.
 - `customer-originals` (privado): fotos originales que suben los clientes.
 - `brand-assets` (privado, 5.1): originales del Kit de marca bajo `<workspace_id>/brand/…`, hasta 50 MB, solo PNG,
   JPG, WebP, SVG, PDF y ZIP. Miembros leen; propietarios y editores suben y borran.

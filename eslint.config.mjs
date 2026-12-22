@@ -26,6 +26,10 @@ export default [
     files: ['js/supabase-client.js', 'subir.js', 'seguimiento.js', 'catalogo.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser } }
   },
+  {
+    files: ['supabase/functions/**/*.js'],
+    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser } }
+  },
   { files: ['sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
   {
     files: ['tests/**/*.cjs'],

@@ -1,3 +1,7 @@
+# V5.6.1 — Fotos del pedido con su enlace
+
+Las fotos de un pedido se ven solo con su enlace de seguimiento. Agrega una función de Supabase. Ver `versiones/V5_6_1.md`.
+
 # V5.6 — Cobrar, cuota compartida y CSV
 
 Pantalla Cobrar con recordatorio por WhatsApp, cuota guardada en la base (columna opcional) y descargas CSV. Ver `versiones/V5_6.md`.

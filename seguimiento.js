@@ -26,17 +26,25 @@ const STEPS = [
   ['shipped', 'Enviado', 'Tu pedido va en camino.'],
   ['delivered', 'Entregado', '¡Gracias por tu compra!']
 ];
-async function photos(folder) {
+// Las fotos llegan aparte: si demoran o fallan, el avance del pedido se ve igual.
+async function photos() {
   try {
-    const { data, error } = await client.storage.from('product-photos').list(folder, { limit: 12 });
-    if (error || !data?.length) return [];
-    const paths = data.filter(f => f.name && !f.name.startsWith('.')).map(f => folder + '/' + f.name);
-    if (!paths.length) return [];
-    const { data: signed } = await client.storage.from('product-photos').createSignedUrls(paths, 3600);
-    return (signed || []).map(s => s.signedUrl).filter(Boolean);
-  } catch {
-    return [];
-  }
+    const { data, error } = await client.functions.invoke('fotos-seguimiento', { body: { token } });
+    if (error || !data?.photos?.length) return;
+    box.querySelector('#trackPhotos').innerHTML =
+      '<h2 class="track-h">Fotos de tu pedido</h2><div class="order-photos">' +
+      data.photos
+        .map(
+          u =>
+            '<figure><a href="' +
+            esc(u) +
+            '" target="_blank" rel="noopener"><img src="' +
+            esc(u) +
+            '" alt="Foto del pedido" loading="lazy"></a></figure>'
+        )
+        .join('') +
+      '</div>';
+  } catch {}
 }
 async function load() {
   if (!/^[a-f0-9]{64}$/.test(token)) throw new Error('Enlace no disponible');
@@ -44,7 +52,6 @@ async function load() {
   if (error) throw error;
   const at = STEPS.findIndex(s => s[0] === o.status),
     canceled = o.status === 'canceled',
-    pics = await photos(o.photos_folder),
     wa = o.whatsapp
       ? 'https://wa.me/' +
         o.whatsapp +
@@ -93,20 +100,7 @@ async function load() {
         (o.balance > 0 ? clp(o.balance) : 'Pagado') +
         '</dd></div></dl>'
       : '') +
-    (pics.length
-      ? '<h2 class="track-h">Fotos de tu pedido</h2><div class="order-photos">' +
-        pics
-          .map(
-            u =>
-              '<figure><a href="' +
-              esc(u) +
-              '" target="_blank" rel="noopener"><img src="' +
-              esc(u) +
-              '" alt="Foto del pedido" loading="lazy"></a></figure>'
-          )
-          .join('') +
-        '</div>'
-      : '') +
+    '<div id="trackPhotos"></div>' +
     (wa
       ? '<a class="btn btn-primary track-wa" href="' +
         esc(wa) +
@@ -116,6 +110,7 @@ async function load() {
     '<p class="small muted">Actualizado el ' +
     date(o.updated_at) +
     '. Abre este mismo enlace cuando quieras para ver el avance.</p>';
+  await photos();
 }
 load().catch(() => {
   box.innerHTML =
